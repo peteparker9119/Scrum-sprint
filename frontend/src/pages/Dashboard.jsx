@@ -22,7 +22,7 @@ export default function Dashboard() {
     if (!hasRole('admin', 'manager')) return;
     setLoadingUsers(true);
     userAPI.getAll()
-      .then(r => setUsers(r.data))
+      .then(r => setUsers(r.data?.results ?? r.data))
       .catch(() => toast.error('Failed to load users'))
       .finally(() => setLoadingUsers(false));
   }, []);
@@ -53,7 +53,7 @@ export default function Dashboard() {
           icon="🌐"
           label="API Status"
           value={health?.status === 'ok' ? 'Healthy' : health ? 'Error' : 'Checking…'}
-          sub={health?.django_version ? `Django ${health.django_version}` : ''}
+          sub={health?.django_version ? `Django ${health.django_version} · ${health.total_users} users` : ''}
         />
       </div>
 

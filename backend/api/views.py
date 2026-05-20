@@ -82,4 +82,10 @@ class HealthView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        return Response({'status': 'ok', 'version': '1.0.0'})
+        import django
+        return Response({
+            'status': 'ok',
+            'version': '1.0.0',
+            'django_version': django.__version__,
+            'total_users': User.objects.count(),
+        })
